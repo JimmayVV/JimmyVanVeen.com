@@ -11,7 +11,6 @@ TURBO_TELEMETRY_DISABLED = "1"
 # than the one devEngines pins (npm would refuse to install). This must equal
 # devEngines.packageManager's floor; app/toolchain-pins.server.test.ts checks it.
 NPM_VERSION = "12.2.3"
-AWS_LAMBDA_JS_RUNTIME = "nodejs26.x"
 
 # Node version lives solely in .nvmrc (Netlify reads it). No NODE_VERSION here
 # on purpose — one source of truth.
