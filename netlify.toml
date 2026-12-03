@@ -7,9 +7,13 @@ publish = "build/client"
 # this only silences the first-run telemetry notice.
 [build.environment]
 TURBO_TELEMETRY_DISABLED = "1"
+# Netlify can't read package.json devEngines, and Node 26 ships an older npm
+# than the one devEngines pins (npm would refuse to install). This must equal
+# devEngines.packageManager's floor; app/toolchain-pins.server.test.ts checks it.
+NPM_VERSION = "12.2.3"
 
-# Node version lives solely in .nvmrc (Netlify reads it), which also fixes the
-# bundled npm. No NODE_VERSION here on purpose — one source of truth.
+# Node version lives solely in .nvmrc (Netlify reads it). No NODE_VERSION here
+# on purpose — one source of truth.
 
 # The blog share-card renderer (app/og) loads WebAssembly from node_modules at
 # runtime: resvg's rasteriser, and harfbuzz, which satori uses to shape text.

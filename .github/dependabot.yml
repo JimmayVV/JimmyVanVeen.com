@@ -7,6 +7,12 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
+    # Supply-chain cooldown: skip versions under 7 days old. Applies to version
+    # updates only; security updates ignore it. Longer than .npmrc's
+    # min-release-age (3 days), so Dependabot never proposes a version npm would
+    # refuse to resolve.
+    cooldown:
+      default-days: 7
     # Dependabot puts a dependency in the FIRST group it matches. Every merge to
     # main is a production deploy, so the groups exist to batch changes.
     groups:
@@ -54,7 +60,7 @@ updates:
       - dependency-name: "react-dom"
         update-types: ["version-update:semver-major"]
 
-      # @types/node tracks the Node version in .nvmrc (24). Skip non-LTS jumps.
+      # @types/node tracks the Node major in .nvmrc. Bump both together, by hand.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
@@ -64,3 +70,5 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
+    cooldown:
+      default-days: 7

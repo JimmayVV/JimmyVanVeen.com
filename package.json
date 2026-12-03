@@ -10,10 +10,11 @@
     "typecheck": "turbo run typecheck:raw",
     "typecheck:raw": "react-router typegen && tsc",
     "lint": "turbo run lint:raw",
-    "lint:raw": "react-router typegen && oxlint --type-aware -c ./config/oxlintrc.json --tsconfig=./tsconfig.json",
+    "lint:raw": "npm run lint:lockfile && react-router typegen && oxlint --type-aware -c ./config/oxlintrc.json --tsconfig=./tsconfig.json",
     "lint:fix": "react-router typegen && oxlint --type-aware -c ./config/oxlintrc.json --tsconfig=./tsconfig.json --fix",
     "lint:fast": "oxlint -c ./config/oxlintrc.json --tsconfig=./tsconfig.json",
     "prepare": "husky",
+    "lint:lockfile": "lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --validate-https --validate-integrity --validate-package-names",
     "format": "oxfmt .",
     "format:check": "turbo run format:check:raw",
     "format:check:raw": "oxfmt --check .",
@@ -63,7 +64,7 @@
     "@testing-library/user-event": "^14.6.6",
     "@total-typescript/shoehorn": "^0.1.2",
     "@types/babel__core": "^7.20.5",
-    "@types/node": "^22.20.1",
+    "@types/node": "^26.6.11",
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
@@ -76,6 +77,7 @@
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
+    "lockfile-lint": "^5.1.1",
     "netlify-cli": "^27.22.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.80.0",
@@ -109,11 +111,21 @@
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": "11.x",
-      "onFail": "warn"
+      "version": "^12.2.3",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^26.14.0",
+      "onFail": "error"
     }
   },
   "engines": {
-    "node": ">=24.15.0"
+    "node": ">=26.14.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "netlify-cli": false,
+    "unix-dgram": false
   }
 }

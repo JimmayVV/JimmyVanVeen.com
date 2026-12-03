@@ -44,7 +44,8 @@ npm start
 - **Triggers**: Every push to `main` and all pull requests
 - **Pipeline**: oxlint (type-aware) → oxfmt → TypeScript → Vitest → Build →
   Playwright
-- **Environment**: Node.js 24 (from `.nvmrc`) with test configuration
+- **Environment**: Node.js 26 (from `.nvmrc`) and npm 12 (from
+  `devEngines`), with test configuration
 - **Dependabot**: Weekly dependency updates with auto-merge for patch/minor
   versions; majors get `risk:high`
 
@@ -64,17 +65,28 @@ npm start
 Hard-won lessons — follow these to avoid green-locally / red-in-CI loops:
 
 - **Regenerate `package-lock.json` with the pinned Node/npm, not whatever is
-  newest locally.** CI and Netlify build on **Node 24 (npm 11)** — the version
-  in `.nvmrc` (the single source of truth; `netlify.toml` and `ci.yml` derive
-  from it). Using a different npm major dedupes transitive deps differently and
+  newest locally.** CI and Netlify build on **Node 26 and npm 12**. Node's
+  major lives only in `.nvmrc` (nvm, mise via `mise.toml`, CI, and Netlify all
+  read it). npm is pinned by `package.json` `devEngines.packageManager`; CI
+  (fleet-ci) installs it from there, and Netlify from `NPM_VERSION` in
+  `netlify.toml`. `app/toolchain-pins.server.test.ts` fails if the copies
+  disagree. Using a different npm major dedupes transitive deps differently and
   writes a lock the pinned npm's `npm ci` can reject with
-  `Missing: <pkg> from lock file` — which surfaces as a CI "Install
-  dependencies" failure _and_ a Netlify deploy-preview failure, while
-  `npm install`/`npm ci` still pass locally on the other npm. Before touching
-  the lockfile: `nvm use` (reads `.nvmrc` → 24) so you're on the bundled npm 11.
-  Sanity-check with `npm ci` before pushing. (The oxc toolchain and React
-  Router 8 currently require `npm install --legacy-peer-deps`; `npm ci` from the
-  committed lockfile works without the flag.)
+  `Missing: <pkg> from lock file`. npm now refuses `install`/`ci`/`run` on the
+  wrong Node or npm (`EBADDEVENGINES`). Fix it with `nvm use` or
+  `mise install`, then `mise run setup-npm` (or
+  `npm install -g npm@<devEngines version>`). Sanity-check with `npm ci`
+  before pushing. (The oxc toolchain and React Router 8 currently require
+  `npm install --legacy-peer-deps`; `npm ci` from the committed lockfile works
+  without the flag.)
+- **Supply-chain settings live in `.npmrc` and `package.json`.** Following
+  [npm-security-best-practices](https://github.com/lirantal/npm-security-best-practices):
+  dependency install scripts are blocked unless `allowScripts` approves them
+  (`npm install-scripts ls`, then `approve` or `deny`), git and tarball-URL
+  deps are refused, and versions under 3 days old won't resolve
+  (`min-release-age`; pass `--min-release-age=0` for an urgent fix).
+  `npm run lint` runs `lockfile-lint` first, so CI rejects a lockfile entry
+  that resolves outside registry.npmjs.org over HTTPS.
 - **A broken lock can poison Netlify's build cache.** If a bad lock was pushed
   once, later good pushes may still fail install because Netlify reuses the
   cached state. Fix: **Clear cache and deploy** in the Netlify UI (or the
