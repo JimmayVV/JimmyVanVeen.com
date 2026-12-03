@@ -1103,6 +1103,74 @@ a[target="_blank"]::after {
   color: color-mix(in srgb, var(--blog-muted) 70%, transparent);
 }
 
+/* A ```youtube fence: a plate-framed thumbnail that links out to YouTube.
+   The whole card is one link, so it drops the prose link underline. */
+.youtube-card {
+  margin: 2.5em 0;
+}
+.prose-editorial a.youtube-card-link {
+  display: block;
+  color: inherit;
+  font-weight: inherit;
+  background-image: none;
+  padding-bottom: 0;
+}
+/* "Watch on YouTube ↗" already says where this goes; the site-wide marker
+   would otherwise dangle on its own line under the card. */
+.prose-editorial a.youtube-card-link[target="_blank"]::after {
+  display: none;
+}
+.youtube-card-frame {
+  display: block;
+}
+/* hqdefault.jpg is 4:3 with black letterbox bands above and below a 16:9
+   video. Cropping to 16:9 is deliberate: it removes the bands and leaves the
+   frame itself. Stated here so the card doesn't rely on the generic plate rule. */
+.youtube-card-frame img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.youtube-card-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.youtube-card-play rect {
+  fill: color-mix(in srgb, #000 62%, transparent);
+  transition: fill 200ms ease;
+}
+.youtube-card-play path {
+  fill: #fff;
+}
+.youtube-card-link:hover .youtube-card-play rect,
+.youtube-card-link:focus-visible .youtube-card-play rect {
+  fill: var(--blog-accent);
+}
+.youtube-card-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  margin-top: 0.75rem;
+}
+.youtube-card-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--blog-ink);
+}
+.youtube-card-cta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--blog-accent);
+  white-space: nowrap;
+}
+.youtube-card-link:hover .youtube-card-cta {
+  color: var(--blog-accent-soft);
+}
+
 /* ───────────────────────────────────────────────────────────────────────────
    Home cover
    ─────────────────────────────────────────────────────────────────────────── */
