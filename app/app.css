@@ -670,8 +670,14 @@ a[target="_blank"]::after {
   color: var(--blog-muted);
 }
 
+/* Browsers give <hr> `overflow: hidden` and Tailwind's preflight gives it
+   `height: 0`, which together clip the ❦ to nothing and leave only the
+   margin as an empty gap. Let the ornament set the height and show. */
 .prose-editorial hr {
   border: none;
+  height: auto;
+  overflow: visible;
+  line-height: 1;
   text-align: center;
   margin: 2.5em 0;
   color: var(--blog-muted);
