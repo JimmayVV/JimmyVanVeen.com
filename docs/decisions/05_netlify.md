@@ -90,13 +90,13 @@ We chose Netlify as our hosting and deployment platform.
 ```toml
 # netlify.toml
 [build]
-  command = "npm run build"
-  publish = "build/client"
+command = "npm run build"
+publish = "build/client"
 
 [[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/server"
-  status = 200
+from = "/*"
+to = "/.netlify/functions/server"
+status = 200
 ```
 
 ### Function Configuration

@@ -7,21 +7,30 @@ publish = "build/client"
 # this only silences the first-run telemetry notice.
 [build.environment]
 TURBO_TELEMETRY_DISABLED = "1"
+# Netlify can't read package.json devEngines, and Node ships an older npm than
+# the one devEngines pins. This must equal devEngines.packageManager's floor;
+# app/toolchain-pins.server.test.ts checks it.
+NPM_VERSION = "12.2.3"
 
-# Node version lives solely in .nvmrc (Netlify reads it), which also fixes the
-# bundled npm. No NODE_VERSION here on purpose — one source of truth.
+# Node version lives solely in .nvmrc (Netlify reads it). No NODE_VERSION here
+# on purpose — one source of truth.
+#
+# Why Node 24 and not 26 (latest LTS): Netlify ran the server function on
+# nodejs24.x even when the build used Node 26, and AWS_LAMBDA_JS_RUNTIME
+# (here or as a site variable) didn't change it (PR #544, 2026-12-03). Pinning
+# 24 keeps the build and the function on one Node. To check again, deploy a
+# preview on 26 and read `available_functions[].r` from
+# `netlify api listSiteDeploys`.
 
 # The blog share-card renderer (app/og) loads WebAssembly from node_modules at
 # runtime: resvg's rasteriser, and harfbuzz, which satori uses to shape text.
 # The function bundler traces JavaScript, not files read by path, so without
 # these lines the .wasm files aren't shipped. A missing hb.wasm aborted the
-# whole process on the first card request.
+# whole process on the first card request. Satori's own layout engine is
+# inlined in its default build (only `satori/standalone` reads layout.wasm),
+# so it needs no entry here.
 [functions]
-included_files = [
-  "node_modules/@resvg/resvg-wasm/index_bg.wasm",
-  "node_modules/harfbuzzjs/hb.wasm",
-  "node_modules/satori/yoga.wasm",
-]
+included_files = ["node_modules/@resvg/resvg-wasm/index_bg.wasm", "node_modules/harfbuzzjs/hb.wasm"]
 
 [dev]
 command = "npm run dev"

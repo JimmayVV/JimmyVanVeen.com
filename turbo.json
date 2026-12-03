@@ -1,6 +1,6 @@
 {
   "$schema": "https://turborepo.com/schema.json",
-  "globalDependencies": [".nvmrc", "package.json", "package-lock.json", "tsconfig.json"],
+  "globalDependencies": [".nvmrc", ".npmrc", "package.json", "package-lock.json", "tsconfig.json"],
   "tasks": {
     "lint:raw": {
       "inputs": ["app/**", "server/**", "e2e/**", "config/**", "*.config.ts"],

@@ -10,10 +10,11 @@
     "typecheck": "turbo run typecheck:raw",
     "typecheck:raw": "react-router typegen && tsc",
     "lint": "turbo run lint:raw",
-    "lint:raw": "react-router typegen && oxlint --type-aware -c ./config/oxlintrc.json --tsconfig=./tsconfig.json",
+    "lint:raw": "npm run lint:lockfile && react-router typegen && oxlint --type-aware -c ./config/oxlintrc.json --tsconfig=./tsconfig.json",
     "lint:fix": "react-router typegen && oxlint --type-aware -c ./config/oxlintrc.json --tsconfig=./tsconfig.json --fix",
     "lint:fast": "oxlint -c ./config/oxlintrc.json --tsconfig=./tsconfig.json",
     "prepare": "husky",
+    "lint:lockfile": "lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --validate-https --validate-integrity --validate-package-names",
     "format": "oxfmt .",
     "format:check": "turbo run format:check:raw",
     "format:check:raw": "oxfmt --check .",
@@ -29,55 +30,56 @@
   },
   "dependencies": {
     "@browser-bunyan/console-formatted-stream": "^1.8.0",
-    "@netlify/blobs": "^10.7.12",
-    "@netlify/functions": "^5.3.0",
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2",
     "@octokit/plugin-throttling": "^11.0.5",
     "@octokit/rest": "^22.0.1",
-    "@react-router/node": "^8.3.0",
-    "@react-router/serve": "^8.3.0",
+    "@react-router/node": "^8.5.3",
+    "@react-router/serve": "^8.5.3",
     "@resvg/resvg-wasm": "^2.6.2",
     "browser-bunyan": "^1.8.0",
     "contentful": "^11.12.9",
     "date-fns": "^4.4.0",
     "isbot": "^5.2.1",
-    "nodemailer": "^9.1.1",
+    "nodemailer": "^10.6.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.0.1",
-    "react-router": "^8.3.0",
+    "react-router": "^8.5.3",
     "react-syntax-highlighter": "^16.1.1",
     "rehype-external-links": "^3.0.0",
-    "satori": "^0.33.5",
+    "satori": "^0.64.3",
     "three": "^0.186.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-typescript": "^7.29.7",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-typescript": "^7.29.17",
     "@mjackson/node-fetch-server": "^0.7.0",
     "@netlify/vite-plugin-react-router": "^4.0.0",
     "@playwright/test": "^1.62.1",
-    "@react-router/dev": "^8.3.0",
+    "@react-router/dev": "^8.5.3",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.6",
     "@total-typescript/shoehorn": "^0.1.2",
     "@types/babel__core": "^7.20.5",
-    "@types/node": "^22.20.1",
+    "@types/node": "^24.19.4",
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
     "@types/react-syntax-highlighter": "^15.5.13",
     "@types/three": "^0.186.0",
-    "@vitest/ui": "^4.1.11",
+    "@vitest/ui": "^4.1.12",
     "babel-plugin-react-compiler": "^1.0.0",
     "cross-env": "^10.1.0",
     "dotenv": "^17.2.3",
-    "happy-dom": "^20.11.2",
+    "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
-    "netlify-cli": "^26.1.0",
-    "oxfmt": "^0.65.0",
+    "lockfile-lint": "^5.1.1",
+    "netlify-cli": "^27.22.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.80.0",
     "oxlint-tsgolint": "^7.0.2001",
     "react-router-devtools": "^6.2.3",
@@ -87,9 +89,14 @@
     "vite": "^8.2.4",
     "vite-node": "^6.0.0",
     "vite-plugin-babel": "^1.7.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "overrides": {
+    "netlify-cli": {
+      "tar": "^8.1.0",
+      "minimatch": "^11.0.10",
+      "glob": "^14.0.7"
+    },
     "prismjs": ">=1.30.0"
   },
   "lint-staged": {
@@ -104,11 +111,21 @@
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": "11.x",
+      "version": "^12.2.3",
       "onFail": "warn"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24.23.0",
+      "onFail": "error"
     }
   },
   "engines": {
-    "node": ">=24.15.0"
+    "node": ">=24.23.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "netlify-cli": false,
+    "unix-dgram": false
   }
 }

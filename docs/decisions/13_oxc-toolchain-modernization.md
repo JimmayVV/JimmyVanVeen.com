@@ -230,7 +230,7 @@ independent of the linter).
 - **oxlint rule coverage gaps** vs eslint-plugin-react: fill via oxlint's JS
   plugin shim where it matters.
 - **oxlint/tsgolint native binaries** failing to fetch on install: `npm run
-verify` (which runs the linter) catches a missing binary before push.
+  verify` (which runs the linter) catches a missing binary before push.
 - **nodemailer 9** breaking the contact form: verify send path before merge.
 - **Pre-1.0 oxfmt**: acceptable given risk budget; Prettier remains the fallback
   formatter it already delegates to.

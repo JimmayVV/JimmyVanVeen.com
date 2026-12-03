@@ -1,0 +1,13 @@
+# mise reads the Node version from .nvmrc, the single source of truth that
+# nvm, fnm, Netlify, and CI (fleet-ci) also read. No version lives here.
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
+# npm is pinned by package.json `devEngines.packageManager`. npm warns on every
+# install/ci/run with another version (it's "warn" rather than "error" because
+# Netlify switches npm from inside the repo, and "error" blocks that). Node
+# ships an older npm, so after installing Node run `mise run setup-npm` once.
+[tasks.setup-npm]
+description = "Install the npm version package.json devEngines pins"
+dir = "{{env.HOME}}"
+run = "npm install --global npm@$(node -p \"require('{{config_root}}/package.json').devEngines.packageManager.version\")"
