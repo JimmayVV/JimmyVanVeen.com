@@ -44,7 +44,7 @@ npm start
 - **Triggers**: Every push to `main` and all pull requests
 - **Pipeline**: oxlint (type-aware) → oxfmt → TypeScript → Vitest → Build →
   Playwright
-- **Environment**: Node.js 26 (from `.nvmrc`) and npm 12 (from
+- **Environment**: Node.js 24 (from `.nvmrc`) and npm 12 (from
   `devEngines`), with test configuration
 - **Dependabot**: Weekly dependency updates with auto-merge for patch/minor
   versions; majors get `risk:high`
@@ -65,9 +65,10 @@ npm start
 Hard-won lessons — follow these to avoid green-locally / red-in-CI loops:
 
 - **Regenerate `package-lock.json` with the pinned Node/npm, not whatever is
-  newest locally.** CI and Netlify build on **Node 26 and npm 12**. Node's
-  major lives only in `.nvmrc` (nvm, mise via `mise.toml`, CI, and Netlify all
-  read it). npm is pinned by `package.json` `devEngines.packageManager`; CI
+  newest locally.** CI and Netlify build on **Node 24 and npm 12**. Node 24,
+  not 26, because Netlify's function runtime is still Node 24 (see
+  `netlify.toml`). The exact Node version lives only in `.nvmrc` (nvm, mise
+  via `mise.toml`, CI, and Netlify all read it). npm is pinned by `package.json` `devEngines.packageManager`; CI
   (fleet-ci) installs it from there, and Netlify from `NPM_VERSION` in
   `netlify.toml`. `app/toolchain-pins.server.test.ts` fails if the copies
   disagree. Using a different npm major dedupes transitive deps differently and

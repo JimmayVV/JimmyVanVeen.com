@@ -45,8 +45,8 @@ describe("toolchain pins", () => {
     expect(field(pkg, "devEngines", "packageManager", "name")).toBe("npm");
   });
 
-  it(".nvmrc is the same Node major as devEngines.runtime", () => {
-    expect(read(".nvmrc").trim()).toBe(String(floor(nodeRange)[0]));
+  it(".nvmrc is the exact Node version devEngines.runtime pins", () => {
+    expect(read(".nvmrc").trim().split(".").map(Number)).toEqual(floor(nodeRange));
   });
 
   it("engines.node has the same floor as devEngines.runtime", () => {
