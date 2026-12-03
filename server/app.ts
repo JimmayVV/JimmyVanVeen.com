@@ -4,15 +4,20 @@ import type { Config, Context } from "@netlify/functions";
 
 const requestHandler = createRequestHandler(
   async () => {
-    const build = await import("virtual:react-router/server-build");
+    const { unstable_apiOnly, unstable_apiServerOrigin, ...build } =
+      await import("virtual:react-router/server-build");
     // React Router 8's generated `virtual:react-router/server-build` types a few
-    // required ServerBuild fields as `| undefined`. Fill in the router defaults at
-    // this boundary (rather than asserting) so the build satisfies ServerBuild.
+    // ServerBuild fields as `| undefined`. Fill in the router defaults at this
+    // boundary (rather than asserting) so the build satisfies ServerBuild. The
+    // optional `unstable_api*` fields (8.5+) are left off entirely when unset,
+    // since exactOptionalPropertyTypes rejects an explicit `undefined`.
     return {
       ...build,
       basename: build.basename ?? "/",
       unstable_getCriticalCss: build.unstable_getCriticalCss ?? (() => undefined),
       allowedActionOrigins: build.allowedActionOrigins ?? false,
+      ...(unstable_apiOnly === undefined ? {} : { unstable_apiOnly }),
+      ...(unstable_apiServerOrigin === undefined ? {} : { unstable_apiServerOrigin }),
     };
   },
   import.meta.env.MODE,

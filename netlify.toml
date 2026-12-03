@@ -15,13 +15,11 @@ TURBO_TELEMETRY_DISABLED = "1"
 # runtime: resvg's rasteriser, and harfbuzz, which satori uses to shape text.
 # The function bundler traces JavaScript, not files read by path, so without
 # these lines the .wasm files aren't shipped. A missing hb.wasm aborted the
-# whole process on the first card request.
+# whole process on the first card request. Satori's own layout engine is
+# inlined in its default build (only `satori/standalone` reads layout.wasm),
+# so it needs no entry here.
 [functions]
-included_files = [
-  "node_modules/@resvg/resvg-wasm/index_bg.wasm",
-  "node_modules/harfbuzzjs/hb.wasm",
-  "node_modules/satori/yoga.wasm",
-]
+included_files = ["node_modules/@resvg/resvg-wasm/index_bg.wasm", "node_modules/harfbuzzjs/hb.wasm"]
 
 [dev]
 command = "npm run dev"

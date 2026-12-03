@@ -7,7 +7,21 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 5
+    # Dependabot puts a dependency in the FIRST group it matches. Every merge to
+    # main is a production deploy, so the groups exist to batch changes.
     groups:
+      # Security fixes land as one PR rather than one per package.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      # react-router and @react-router/* have to move in lockstep (each pins the
+      # others as peers). This group sits above react-ecosystem, whose `react*`
+      # pattern once took react-router alone and left it uninstallable (#540).
+      react-router:
+        patterns:
+          - "react-router"
+          - "@react-router/*"
       react-ecosystem:
         patterns:
           - "react*"
@@ -21,10 +35,20 @@ updates:
       build-tools:
         patterns:
           - "vite*"
-          - "@react-router/*"
-          - "react-router*"
           - "tailwindcss*"
+      # Everything else that is only a minor or patch bump: one weekly PR, one deploy.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
     ignore:
+      # vite-plugin-babel (1.7.3) default-imports @babel/core, which Babel 8
+      # no longer provides. Revisit when the plugin supports Babel 8 (#390).
+      - dependency-name: "@babel/*"
+        update-types: ["version-update:semver-major"]
+
       - dependency-name: "react"
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-dom"

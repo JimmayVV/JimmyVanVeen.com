@@ -41,17 +41,17 @@ build/
 
 ```toml
 [build]
-  command = "npm run build"
-  publish = "build/client"
+command = "npm run build"
+publish = "build/client"
 
 [dev]
-  command = "npm run dev"
-  port = 5173
+command = "npm run dev"
+port = 5173
 
 [[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/server"
-  status = 200
+from = "/*"
+to = "/.netlify/functions/server"
+status = 200
 ```
 
 ### Environment Variables
