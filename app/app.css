@@ -1123,6 +1123,13 @@ a[target="_blank"]::after {
 .youtube-card-frame {
   display: block;
 }
+/* hqdefault.jpg is 4:3 with black letterbox bands above and below a 16:9
+   video. Cropping to 16:9 is deliberate: it removes the bands and leaves the
+   frame itself. Stated here so the card doesn't rely on the generic plate rule. */
+.youtube-card-frame img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
 .youtube-card-play {
   position: absolute;
   inset: 0;
