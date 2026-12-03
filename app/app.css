@@ -670,22 +670,14 @@ a[target="_blank"]::after {
   color: var(--blog-muted);
 }
 
-/* Browsers give <hr> `overflow: hidden` and Tailwind's preflight gives it
-   `height: 0`, which together clip the ❦ to nothing and leave only the
-   margin as an empty gap. Let the ornament set the height and show. */
+/* Section break: a short centered rule in the accent color, echoing the
+   rule under the post description. Reads as a pause, not an ornament. */
 .prose-editorial hr {
+  width: 4.5rem;
+  height: 0;
+  margin: 3em auto;
   border: none;
-  height: auto;
-  overflow: visible;
-  line-height: 1;
-  text-align: center;
-  margin: 2.5em 0;
-  color: var(--blog-muted);
-  font-family: var(--font-display);
-}
-.prose-editorial hr::before {
-  content: "❦";
-  font-size: 1.25rem;
+  border-top: 1.5px solid var(--blog-accent);
 }
 
 /* Inline code — tinted accent tag, set off from running prose without
