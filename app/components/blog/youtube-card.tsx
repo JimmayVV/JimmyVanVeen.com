@@ -47,6 +47,9 @@ export function videoId(input: string): string | null {
           ? (second ?? null)
           : null;
   }
+  // `/embed/videoseries?list=…` is a playlist, and "videoseries" happens to be
+  // 11 id-shaped characters, so it has to be refused by name.
+  if (candidate === "videoseries") return null;
   return candidate !== null && VIDEO_ID.test(candidate) ? candidate : null;
 }
 

@@ -27,6 +27,7 @@ describe("videoId", () => {
     ["https://www.youtube.com/@MaryJBligeVEVO"],
     ["https://evil.example/watch?v=ZpDQJnI4OhU"],
     ["ZpDQJnI4Oh"],
+    ["https://www.youtube.com/embed/videoseries?list=PL590L5WQmH8fJ54F369BLDSqIwcs-TCfs"],
   ])("rejects %s", (input) => {
     expect(videoId(input)).toBeNull();
   });
