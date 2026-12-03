@@ -1115,6 +1115,11 @@ a[target="_blank"]::after {
   background-image: none;
   padding-bottom: 0;
 }
+/* "Watch on YouTube ↗" already says where this goes; the site-wide marker
+   would otherwise dangle on its own line under the card. */
+.prose-editorial a.youtube-card-link[target="_blank"]::after {
+  display: none;
+}
 .youtube-card-frame {
   display: block;
 }
