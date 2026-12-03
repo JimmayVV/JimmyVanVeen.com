@@ -32,6 +32,16 @@ describe("ShareButtons", () => {
     );
   });
 
+  it("copies the Facebook link", async () => {
+    render(<ShareButtons slug="all-ive-got" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy link for Facebook" }));
+    await waitFor(() => expect(screen.getByText("Copied link for Facebook")).toBeTruthy());
+    expect(writeText).toHaveBeenLastCalledWith(
+      "https://www.jimmyvanveen.com/blog/all-ive-got?ref=facebook&campaign=all-ive-got",
+    );
+  });
+
   it("shows the link on hover, so a refused clipboard still leaves it reachable", async () => {
     writeText.mockRejectedValue(new Error("denied"));
     render(<ShareButtons slug="do-hard-things" />);

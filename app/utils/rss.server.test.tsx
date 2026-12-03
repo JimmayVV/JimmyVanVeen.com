@@ -101,6 +101,26 @@ describe("renderBody", () => {
     expect(html).not.toContain("language-coverage");
   });
 
+  it("renders a youtube fence as a plain link to the video, not the raw source", () => {
+    const html = renderBody(
+      'Before.\n\n```youtube\nurl: https://youtu.be/ZpDQJnI4OhU\ntitle: Mary J. Blige & U2, "One"\n```\n\nAfter.',
+      postUrl,
+    );
+    expect(html).toContain(
+      '<p><a href="https://www.youtube.com/watch?v=ZpDQJnI4OhU">Mary J. Blige &amp; U2, &quot;One&quot;</a> (YouTube)</p>',
+    );
+    expect(html).not.toContain("language-youtube");
+    expect(html).not.toContain("url: ");
+    expect(html).toContain("<p>Before.</p>");
+    expect(html).toContain("<p>After.</p>");
+  });
+
+  it("drops a youtube fence with no valid video", () => {
+    const html = renderBody("```youtube\ntitle: nothing\n```", postUrl);
+    expect(html).not.toContain("language-youtube");
+    expect(html).not.toContain("<a ");
+  });
+
   it("keeps fenced code as a language-tagged code block", () => {
     const html = renderBody("```ts\nconst a = 1;\n```", postUrl);
     expect(html).toContain('<pre><code class="language-ts">');

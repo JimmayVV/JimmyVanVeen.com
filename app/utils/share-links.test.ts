@@ -16,6 +16,9 @@ describe("shareUrl", () => {
     expect(shareUrl("do-hard-things", "bsky")).toBe(
       "https://www.jimmyvanveen.com/blog/do-hard-things?ref=bsky&campaign=do-hard-things",
     );
+    expect(shareUrl("do-hard-things", "facebook")).toBe(
+      "https://www.jimmyvanveen.com/blog/do-hard-things?ref=facebook&campaign=do-hard-things",
+    );
   });
 
   it("keeps a mixed-case slug exactly as published", () => {

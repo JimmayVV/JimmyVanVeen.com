@@ -9,6 +9,7 @@ import { CoverageGrid } from "~/components/blog/coverage-grid";
 import { PostFooter } from "~/components/blog/post-footer";
 import { PostHero } from "~/components/blog/post-hero";
 import { ReadingProgress } from "~/components/blog/reading-progress";
+import { YouTubeCard } from "~/components/blog/youtube-card";
 import { Plate } from "~/components/site/plate";
 import { trackPageView } from "~/utils/analytics-loader";
 import { getCachedBlogPostBySlug } from "~/utils/contentful-cache";
@@ -150,6 +151,9 @@ export default function Post({ loaderData: blog }: Route.ComponentProps) {
                 // the only channel a post has for asking for a custom figure.
                 if (match?.[1] === "coverage") {
                   return <CoverageGrid source={String(children)} />;
+                }
+                if (match?.[1] === "youtube") {
+                  return <YouTubeCard source={String(children)} />;
                 }
                 return match ? (
                   <SyntaxHighlighter

@@ -19,6 +19,7 @@ const PLATFORMS: { id: SharePlatform; label: string; icon?: React.ReactNode }[] 
   },
   { id: "linkedin", label: "LinkedIn" },
   { id: "bsky", label: "Bluesky" },
+  { id: "facebook", label: "Facebook" },
 ];
 
 export function ShareButtons({ slug }: { slug: string }) {

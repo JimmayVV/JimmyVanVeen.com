@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
 
 import { coverageSummary, parseCoverage } from "~/components/blog/coverage-grid";
+import { parseYouTube, watchUrl } from "~/components/blog/youtube-card";
 
 import { BLOG_TAGLINE, BLOG_TITLE } from "./blog-copy";
 import { escapeXml } from "./escape-xml";
@@ -47,17 +48,35 @@ export function absolutize(url: string, postUrl: string): string {
 }
 
 /**
- * The source of a ```coverage fence, when `children` is the `<code>` element
- * react-markdown produced for one; otherwise null.
+ * The source of a fence in one of the site's figure languages (```coverage,
+ * ```youtube), when `children` is the `<code>` element react-markdown produced
+ * for one; otherwise null.
  */
-function coverageFence(children: React.ReactNode): string | null {
+function figureFence(
+  children: React.ReactNode,
+): { lang: "coverage" | "youtube"; source: string } | null {
   if (!React.isValidElement(children) || !isRecord(children.props)) return null;
   const className = children.props["className"];
-  if (typeof className !== "string" || !/\blanguage-coverage\b/.test(className)) return null;
-  const source = children.props["children"];
-  if (typeof source === "string") return source;
-  if (Array.isArray(source)) return source.join("");
-  return null;
+  if (typeof className !== "string") return null;
+  const lang = /\blanguage-(coverage|youtube)\b/.exec(className)?.[1];
+  if (lang !== "coverage" && lang !== "youtube") return null;
+  const raw = children.props["children"];
+  const source = typeof raw === "string" ? raw : Array.isArray(raw) ? raw.join("") : null;
+  return source === null ? null : { lang, source };
+}
+
+/**
+ * The feed's stand-in for the site's YouTube card: a plain link, so a reader
+ * gets the video rather than the fence's key/value source.
+ */
+function YouTubeLink({ source }: { source: string }) {
+  const spec = parseYouTube(source);
+  if (spec === null) return null;
+  return (
+    <p>
+      <a href={watchUrl(spec.id)}>{spec.title}</a> (YouTube)
+    </p>
+  );
 }
 
 /**
@@ -96,15 +115,17 @@ function toRfc822(iso: string): string | null {
  * site's custom figure and syntax-highlighting components are deliberately
  * not used: a feed reader wants semantic HTML it can restyle, not the site's
  * DOM. Fenced code stays `<pre><code class="language-x">`, except a
- * `coverage` fence, which is a figure and renders as its summary sentence.
+ * `coverage` fence, which is a figure and renders as its summary sentence,
+ * and a `youtube` fence, which renders as a plain link to the video.
  */
 export function renderBody(markdown: string, postUrl: string): string {
   return renderToStaticMarkup(
     <ReactMarkdown
       components={{
         pre({ node: _node, children, ...props }) {
-          const fence = coverageFence(children);
-          if (fence !== null) return <CoverageFigure source={fence} />;
+          const fence = figureFence(children);
+          if (fence?.lang === "coverage") return <CoverageFigure source={fence.source} />;
+          if (fence?.lang === "youtube") return <YouTubeLink source={fence.source} />;
           return <pre {...props}>{children}</pre>;
         },
         a({ node: _node, href, children, ...props }) {

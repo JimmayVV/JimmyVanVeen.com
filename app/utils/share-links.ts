@@ -9,7 +9,7 @@ import { SITE_URL } from "~/utils/seo";
  * `utm_*` link on X showed the card X had cached for the bare URL, while the
  * `ref` form fetched a fresh one, so the short names are the ones used here.
  */
-export type SharePlatform = "x" | "linkedin" | "bsky";
+export type SharePlatform = "x" | "linkedin" | "bsky" | "facebook";
 
 export function shareUrl(slug: string, platform: SharePlatform): string {
   const url = new URL(`/blog/${encodeURIComponent(slug)}`, SITE_URL);
