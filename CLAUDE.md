@@ -72,10 +72,11 @@ Hard-won lessons — follow these to avoid green-locally / red-in-CI loops:
   `netlify.toml`. `app/toolchain-pins.server.test.ts` fails if the copies
   disagree. Using a different npm major dedupes transitive deps differently and
   writes a lock the pinned npm's `npm ci` can reject with
-  `Missing: <pkg> from lock file`. npm now refuses `install`/`ci`/`run` on the
-  wrong Node or npm (`EBADDEVENGINES`). Fix it with `nvm use` or
-  `mise install`, then `mise run setup-npm` (or
-  `npm install -g npm@<devEngines version>`). Sanity-check with `npm ci`
+  `Missing: <pkg> from lock file`. npm refuses `install`/`ci`/`run` on the
+  wrong Node (`EBADDEVENGINES`) and warns on the wrong npm. (npm is only a
+  warning because Netlify swaps npm from inside the repo, and an error blocks
+  that swap.) Fix it with `nvm use` or `mise install`, then
+  `mise run setup-npm` (or `npm install -g npm@<devEngines version>`). Sanity-check with `npm ci`
   before pushing. (The oxc toolchain and React Router 8 currently require
   `npm install --legacy-peer-deps`; `npm ci` from the committed lockfile works
   without the flag.)
