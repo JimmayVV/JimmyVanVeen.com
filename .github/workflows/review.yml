@@ -18,12 +18,19 @@ jobs:
       pull-requests: write
       issues: read
       id-token: write
-    uses: JimmayVV/fleet-ci/.github/workflows/claude-review.yml@v1
+    uses: JimmayVV/fleet-ci/.github/workflows/claude-review.yml@v2
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
   arm:
     if: github.event_name == 'issue_comment'
+    # actions: read lets fleet-ci v2 list the head's workflow runs; without it the
+    # job fails at startup (fleet-ci README, "Moving a caller from v1 to v2").
     permissions:
       contents: write
       pull-requests: write
-    uses: JimmayVV/fleet-ci/.github/workflows/review-automerge.yml@v1
+      actions: read
+    uses: JimmayVV/fleet-ci/.github/workflows/review-automerge.yml@v2
+    # The merge App's, so the merge closes its issues (fleet-ci README, "Merge App").
+    secrets:
+      MERGE_APP_CLIENT_ID: ${{ secrets.MERGE_APP_CLIENT_ID }}
+      MERGE_APP_PRIVATE_KEY: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
