@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   risk:
-    uses: JimmayVV/fleet-ci/.github/workflows/risk.yml@v1
+    uses: JimmayVV/fleet-ci/.github/workflows/risk.yml@v2
     with:
       high-paths: |
         server/**
@@ -22,6 +22,15 @@ jobs:
         app/utils/mail.ts
         netlify.toml
         .github/workflows/**
+    # The merge App's: an auto-merge made as github-actions[bot] closes none of
+    # its "Closes #N" issues (fleet-ci README, "Merge App").
+    secrets:
+      MERGE_APP_CLIENT_ID: ${{ secrets.MERGE_APP_CLIENT_ID }}
+      MERGE_APP_PRIVATE_KEY: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
 
   dependabot:
-    uses: JimmayVV/fleet-ci/.github/workflows/dependabot-automerge.yml@v1
+    uses: JimmayVV/fleet-ci/.github/workflows/dependabot-automerge.yml@v2
+    # Read from the repo's Dependabot secrets, which hold a copy of these.
+    secrets:
+      MERGE_APP_CLIENT_ID: ${{ secrets.MERGE_APP_CLIENT_ID }}
+      MERGE_APP_PRIVATE_KEY: ${{ secrets.MERGE_APP_PRIVATE_KEY }}

@@ -39,8 +39,10 @@ npm start
 **GitHub Actions** automatically validates all code changes:
 
 - **Source**: the workflows are thin callers of
-  [JimmayVV/fleet-ci](https://github.com/JimmayVV/fleet-ci) `@v1`. Change
-  policy there, not here; Dependabot bumps the tag.
+  [JimmayVV/fleet-ci](https://github.com/JimmayVV/fleet-ci) `@v2`. Change
+  policy there, not here; Dependabot bumps the tag. Auto-merges merge as the
+  merge App (secrets `MERGE_APP_CLIENT_ID` and `MERGE_APP_PRIVATE_KEY`, in both
+  Actions and Dependabot secrets), so their `Closes #N` issues close.
 - **Triggers**: Every push to `main` and all pull requests
 - **Pipeline**: oxlint (type-aware) → oxfmt → TypeScript → Vitest → Build →
   Playwright
